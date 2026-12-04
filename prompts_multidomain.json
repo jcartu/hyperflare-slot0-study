@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "description": "Strictly domain-disjoint multi-domain prompt suite for Slot-0 ShadowRecurDepthAttn trace collection (8 train domains x 6 prompts = 48 train; 4 OOD val domains x 4 prompts = 16 val).",
+  "train": [
+    {
+      "id": "train_sys_01",
+      "domain": "systems_programming",
+      "prompt": "Implement a lock-free single-producer single-consumer (SPSC) bounded ring buffer in C++20 using std::atomic with explicit acquire/release memory ordering, cache-line padding to prevent false sharing, and batch push/pop methods. Explain every memory-ordering edge case and prove why relaxed loads suffice for the owner-side index."
+    },
+    {
+      "id": "train_sys_02",
+      "domain": "systems_programming",
+      "prompt": "Write a complete Rust async TCP connection pool with bounded capacity, idle connection eviction, health checks before checkout, and graceful shutdown. Walk through the exact lifetime and cancellation-safety guarantees when a caller drops a checkout future mid-flight."
+    },
+    {
+      "id": "train_sys_03",
+      "domain": "systems_programming",
+      "prompt": "Explain how Linux io_uring submission and completion queues work under the hood, including SQPOLL mode, registered fixed buffers, linked operations, and kernel-side memory barriers. Then design a high-throughput asynchronous NVMe block reader in C that keeps 64 in-flight 4 MiB aligned reads saturated."
+    },
+    {
+      "id": "train_sys_04",
+      "domain": "systems_programming",
+      "prompt": "Write a CUDA C++ fused RMSNorm + residual-add kernel using vectorized 128-bit loads (float4/uint4), warp-level shuffle reductions, and minimal shared memory synchronization for hidden dimension 5120 in BF16 with FP32 accumulation. Analyze occupancy, memory bandwidth utilization, and bank conflicts."
+    },
+    {
+      "id": "train_sys_05",
+      "domain": "systems_programming",
+      "prompt": "Diagnose a subtle Linux kernel page-cache and NUMA memory allocation bug where a multi-threaded C++ server experiences 20x tail-latency spikes under sustained 10 GB/s disk reads despite 40% free RAM. Explain zone reclaim, kswapd watermarking, transparent huge pages, and exact sysctl/madvise fixes."
+    },
+    {
+      "id": "train_sys_06",
+      "domain": "systems_programming",
+      "prompt": "Implement a compact slab allocator in C supporting power-of-two size classes from 16 bytes to 4096 bytes with thread-local magazine caches, intrusive free lists, and deferred cross-thread frees. Explain how fragmentation and lock contention behave under producer-consumer workloads."
+    },
+    {
+      "id": "train_math_01",
+      "domain": "algorithms_math",
+      "prompt": "Prove that every finite simple graph with n vertices and average degree d contains an independent set of size at least n / (d + 1) using the probabilistic method (Caro-Wei theorem). Then generalize the proof to weighted vertices and give a linear-time deterministic derandomization algorithm."
+    },
+    {
+      "id": "train_math_02",
+      "domain": "algorithms_math",
+      "prompt": "Derive the exact closed-form eigenvalues and eigenvectors of a symmetric tridiagonal Toeplitz matrix of size N x N with main diagonal a and off-diagonal b. Use this result to analyze the spectral radius and convergence rate of the Jacobi and Gauss-Seidel iterative methods for the 1D Poisson equation."
+    },
+    {
+      "id": "train_math_03",
+      "domain": "algorithms_math",
+      "prompt": "Solve the following dynamic programming problem in Python with O(N log N) time complexity: given N weighted intervals [l_i, r_i] with values v_i and at most K non-overlapping intervals allowed, maximize total value using Aliens trick (Lagrangian relaxation / WQS binary search). Prove concavity of the optimal value function in K."
+    },
+    {
+      "id": "train_math_04",
+      "domain": "algorithms_math",
+      "prompt": "Compute the exact generating function and asymptotic growth rate (using singularity analysis) for the number of binary trees with n internal nodes where no node has both a left-left grandchild and a right-right grandchild. Verify the first six coefficients by hand."
+    },
+    {
+      "id": "train_math_05",
+      "domain": "algorithms_math",
+      "prompt": "Prove the Johnson-Lindenstrauss lemma with an explicit sub-Gaussian tail bound for random orthogonal vs Rademacher projection matrices. Derive the exact constant dependence on epsilon and delta and discuss when structured Fast JL transforms (FJLT) break down on sparse vectors."
+    },
+    {
+      "id": "train_math_06",
+      "domain": "algorithms_math",
+      "prompt": "Implement Dinic's maximum flow algorithm with scaling and current-arc optimization in Python, and prove its O(E sqrt(V)) time complexity on unit-capacity networks and O(V^2 E) complexity on general networks. Show how to extract a minimum s-t vertex cut from the residual graph."
+    },
+    {
+      "id": "train_arch_01",
+      "domain": "software_architecture",
+      "prompt": "Design a multi-region strongly consistent key-value store built on Raft consensus groups with range partitioning, lease-based linearizable reads, and two-phase commit for cross-shard transactions. Detail how split-brain leases are prevented under clock skew and how follower reads achieve bounded staleness."
+    },
+    {
+      "id": "train_arch_02",
+      "domain": "software_architecture",
+      "prompt": "Compare LSM-tree storage engines (leveled vs tiered compaction) against copy-on-write B+ trees for write-heavy time-series telemetry with range-scan queries. Quantify write amplification, read amplification, space amplification, and bloom filter memory overhead for 100 billion 128-byte records."
+    },
+    {
+      "id": "train_arch_03",
+      "domain": "software_architecture",
+      "prompt": "Design an SSA-based intermediate representation and register allocator for a JIT compiler targeting x86-64 and ARM64. Contrast linear-scan register allocation with graph coloring (Chaitin-Briggs and Iterated Register Coalescing), including exact spilling heuristics and phi-node deconstruction."
+    },
+    {
+      "id": "train_arch_04",
+      "domain": "software_architecture",
+      "prompt": "Architect a deterministic simulation testing harness for a distributed message broker, covering simulated clocks, fault-injecting network links, disk fsync crash simulation, and seed-reproducible scheduling. Explain how to shrink a 10,000-step failing trace down to a minimal counterexample."
+    },
+    {
+      "id": "train_arch_05",
+      "domain": "software_architecture",
+      "prompt": "Design a zero-downtime online schema migration engine for a petabyte-scale PostgreSQL cluster supporting column type changes, composite index builds, and foreign-key constraints without blocking writes. Walk through shadow tables, logical replication triggers, backfill throttling, and cutover verification."
+    },
+    {
+      "id": "train_arch_06",
+      "domain": "software_architecture",
+      "prompt": "Explain how modern query optimizers combine cost-based join ordering (Selinger dynamic programming vs Cascades top-down search) with cardinality estimation via histograms, HyperLogLog sketches, and multi-column correlation statistics. Walk through a concrete 5-way join plan that fails under independence assumptions."
+    },
+    {
+      "id": "train_phys_01",
+      "domain": "physical_sciences",
+      "prompt": "Derive the Navier-Stokes equations for a compressible Newtonian fluid from Cauchy's momentum equation and Stokes' stress-strain constitutive relation. Then perform non-dimensionalization to obtain the Reynolds, Mach, and Prandtl numbers and analyze the boundary-layer approximation at high Reynolds number."
+    },
+    {
+      "id": "train_phys_02",
+      "domain": "physical_sciences",
+      "prompt": "Starting from the time-independent Schrodinger equation in a 3D periodic potential, prove Bloch's theorem and derive the Kronig-Penney dispersion relation in 1D. Explain how effective mass, Brillouin zone folding, and band gaps emerge near zone boundaries."
+    },
+    {
+      "id": "train_phys_03",
+      "domain": "physical_sciences",
+      "prompt": "Derive the Carnot efficiency limit from the second law of thermodynamics, then analyze a real regenerative Brayton cycle with compressor efficiency 0.86, turbine efficiency 0.90, pressure ratio 18, and recuperator effectiveness 0.80. Compute the net specific work, thermal efficiency, and entropy generation per stage."
+    },
+    {
+      "id": "train_phys_04",
+      "domain": "physical_sciences",
+      "prompt": "Explain the Chandrasekhar mass limit for white dwarf stars by deriving the equation of state for a relativistic degenerate electron gas and balancing degeneracy pressure against Newtonian self-gravity via the Lane-Emden polytropic equation. Discuss how inverse beta decay and general relativistic instability alter the exact threshold."
+    },
+    {
+      "id": "train_phys_05",
+      "domain": "physical_sciences",
+      "prompt": "Derive the Fresnel reflection and transmission coefficients for both s-polarized and p-polarized electromagnetic waves at a planar dielectric interface from Maxwell's boundary conditions. Prove the exact condition for Brewster's angle and explain evanescent wave decay in total internal reflection."
+    },
+    {
+      "id": "train_phys_06",
+      "domain": "physical_sciences",
+      "prompt": "Analyze the statistical mechanics of the 2D ferromagnetic Ising model on a square lattice: derive the high-temperature series expansion, explain Kramers-Wannier duality to pinpoint the exact critical temperature, and contrast mean-field critical exponents with Onsager's exact solution."
+    },
+    {
+      "id": "train_tool_01",
+      "domain": "tool_use_structured",
+      "prompt": "You are an automated incident-response planner with access to four tools: query_prometheus(promql, window), fetch_logs(service, filter, limit), inspect_k8s_pod(namespace, pod), and rollback_deployment(namespace, deployment, revision). A checkout API shows p99 latency rising from 40ms to 1800ms after deploy rev-412. Output a complete step-by-step investigation plan with exact JSON tool call payloads, expected diagnostic branches, and rollback criteria."
+    },
+    {
+      "id": "train_tool_02",
+      "domain": "tool_use_structured",
+      "prompt": "Write a comprehensive PostgreSQL analytics script using CTEs, window functions, and lateral joins over tables orders(id, user_id, created_at, total_cents, status), order_items(order_id, sku, qty, unit_cents), and refunds(order_id, created_at, amount_cents) to compute monthly cohort net retention, 30-day rolling refund rate by SKU category, and anomalous burst detection (>3 sigma above trailing 14-day mean)."
+    },
+    {
+      "id": "train_tool_03",
+      "domain": "tool_use_structured",
+      "prompt": "Design a strict JSON Schema (Draft 2020-12) for a multi-step build and deployment pipeline DAG supporting conditional edges, matrix builds, artifact caching, secret references, retry policies, and timeout budgets. Include a valid 6-stage example pipeline JSON and a Python validator function that also checks acyclicity and unresolved variable references."
+    },
+    {
+      "id": "train_tool_04",
+      "domain": "tool_use_structured",
+      "prompt": "Write a hardened bash + awk + jq operational script that parses 50 GB of gzipped Nginx JSON access logs in parallel using xargs/pigz, aggregates p50/p95/p99 upstream response times per route and status class, flags IPv4/IPv6 CIDR blocks exceeding 500 4xx/min, and emits a clean JSON summary report without loading the logs into memory."
+    },
+    {
+      "id": "train_tool_05",
+      "domain": "tool_use_structured",
+      "prompt": "Create a structured OpenAPI 3.1 specification (in YAML) for an asynchronous batch document-indexing service with idempotent job creation, cursor-based pagination, webhook signature verification, rate-limit headers, and RFC 9457 Problem Details error responses. Follow with a Python client wrapper handling exponential backoff and idempotency keys."
+    },
+    {
+      "id": "train_tool_06",
+      "domain": "tool_use_structured",
+      "prompt": "Act as a financial data reconciliation agent. Given three mismatched CSV feeds (ledger_entries, bank_settlements, processor_payouts) with multi-currency FX rounding, split payouts, and T+2 settlement delays, write a complete Python reconciliation engine and structured discrepancy report schema explaining every matching rule and tolerance bound."
+    },
+    {
+      "id": "train_ml_01",
+      "domain": "data_ml_engineering",
+      "prompt": "Derive the FlashAttention-2 forward and backward passes with online softmax rescaling, explaining why keeping row-wise running max m_i and log-sum-exp l_i avoids materializing the N x N attention matrix. Write clean PyTorch reference code implementing tiled forward and backward passes and verify numerical equivalence against standard attention."
+    },
+    {
+      "id": "train_ml_02",
+      "domain": "data_ml_engineering",
+      "prompt": "Explain blockwise FP8 (E4M3 with UE8M0 power-of-two scales) and NVFP4/MXFP4 microscaling quantization for Mixture-of-Experts weights. Analyze quantization error variance under heavy-tailed outlier channels, compare Hadamard rotation vs per-block scaling, and write a PyTorch simulator that measures per-layer cosine similarity and KL divergence."
+    },
+    {
+      "id": "train_ml_03",
+      "domain": "data_ml_engineering",
+      "prompt": "Derive the Evidence Lower Bound (ELBO) for a Variational Autoencoder with a hierarchical 2-level latent prior, explain posterior collapse and free-bits / KL-annealing mitigations, and compare score-function (REINFORCE) vs pathwise (reparameterization trick) gradient estimators in terms of variance."
+    },
+    {
+      "id": "train_ml_04",
+      "domain": "data_ml_engineering",
+      "prompt": "Design a complete Kalman filter and Extended Kalman Filter (EKF) in Python/NumPy for fusing 200 Hz IMU accelerometer/gyroscope measurements with 10 Hz noisy GPS position fixes and occasional 20-second GPS dropouts. Derive the state transition Jacobian, process noise covariance discretization, and Mahalanobis outlier gating."
+    },
+    {
+      "id": "train_ml_05",
+      "domain": "data_ml_engineering",
+      "prompt": "Explain Muon, Shampoo, and AdamW optimizers through the lens of spectral-norm vs elementwise preconditioning on transformer weight matrices. Derive Newton-Schulz iteration for approximate matrix orthogonalization in BF16, analyze its convergence interval, and discuss why embeddings and LayerNorm parameters are excluded."
+    },
+    {
+      "id": "train_ml_06",
+      "domain": "data_ml_engineering",
+      "prompt": "Implement a vectorized multi-armed bandit and contextual linear UCB (LinUCB) evaluation simulator in Python with non-stationary reward drift, delayed feedback, and inverse propensity scoring (IPS) off-policy evaluation. Prove the confidence ellipsoid radius bound for LinUCB."
+    },
+    {
+      "id": "train_essay_01",
+      "domain": "long_form_technical_analysis",
+      "prompt": "Write a detailed technical RFC evaluating whether a 200-engineer product organization should migrate from a modular monolith to microservices. Structure the analysis around organizational Conway's Law boundaries, RPC tail-latency amplification, distributed tracing costs, schema coupling, deployment blast radius, and concrete quantitative decision thresholds."
+    },
+    {
+      "id": "train_essay_02",
+      "domain": "long_form_technical_analysis",
+      "prompt": "Write a comprehensive engineering postmortem for a fictional 4-hour global CDN outage triggered by a BGP route leak interacting with an automated health-check failover loop. Include exact timeline reconstruction, contributing technical and process factors, blast-radius containment analysis, and 8 concrete remediation action items with verification criteria."
+    },
+    {
+      "id": "train_essay_03",
+      "domain": "long_form_technical_analysis",
+      "prompt": "Analyze the hardware-software co-design tradeoffs between HBM-capacity-bound LLM serving, PCIe Gen5 host-RAM expert offloading, and disaggregated prefill-decode clusters. Build a first-principles roofline model comparing arithmetic intensity, PCIe transfer latency hiding, and batch-size scaling from C=1 to C=64."
+    },
+    {
+      "id": "train_essay_04",
+      "domain": "long_form_technical_analysis",
+      "prompt": "Compare WebAssembly (WASI Preview 2 + Component Model), Firecracker microVMs, and gVisor as multi-tenant untrusted code sandboxes for serverless edge functions. Evaluate cold-start latency, memory density, syscall compatibility, Spectre/Meltdown isolation boundaries, and debugging ergonomics."
+    },
+    {
+      "id": "train_essay_05",
+      "domain": "long_form_technical_analysis",
+      "prompt": "Write a thorough technical review of modern battery grid storage technologies: LFP lithium-ion, sodium-ion, vanadium redox flow batteries, and iron-air multi-day storage. Compare round-trip efficiency, cycle degradation curves, capex per kWh vs per kW, thermal runaway risk, and optimal dispatch roles in a high-renewables power grid."
+    },
+    {
+      "id": "train_essay_06",
+      "domain": "long_form_technical_analysis",
+      "prompt": "Critically analyze the reliability and failure modes of satellite mega-constellations in low Earth orbit, covering Kessler syndrome collision probability, autonomous conjunction avoidance, radiation-induced single-event upsets, optical inter-satellite laser link acquisition, and atmospheric drag station-keeping during solar maxima."
+    },
+    {
+      "id": "train_creative_01",
+      "domain": "creative_narrative",
+      "prompt": "Write a richly detailed short story about a veteran watchmaker in Geneva who inherits an unmarked 19th-century marine chronometer whose escapement seems to drift by exactly one second every time a ship sinks in the North Atlantic. Focus on tactile craft details, understated tension, and a poignant ending."
+    },
+    {
+      "id": "train_creative_02",
+      "domain": "creative_narrative",
+      "prompt": "Compose a vivid two-person dialogue scene set inside a deep-sea research submersible hovering 3,800 meters down at a hydrothermal vent field when the main acoustic tether snaps. Balance calm technical professionalism with unspoken personal history between the pilot and the marine geologist."
+    },
+    {
+      "id": "train_creative_03",
+      "domain": "creative_narrative",
+      "prompt": "Build an original worldbuilding dossier for a high-altitude archipelago city built on terraced basalt spires above a permanent cloud sea, where trade depends on thermal-updraft glider convoys and water rights are adjudicated by a guild of atmospheric hydrologists. Describe its architecture, economy, daily rhythms, and political fault lines."
+    },
+    {
+      "id": "train_creative_04",
+      "domain": "creative_narrative",
+      "prompt": "Write an epistolary story told through five letters exchanged across twenty years between an archivist cataloging flood-damaged municipal maps in Venice and a cartographer surveying disappearing glacial valleys in Patagonia. Explore memory, erosion, and the limits of measurement."
+    },
+    {
+      "id": "train_creative_05",
+      "domain": "creative_narrative",
+      "prompt": "Write a suspenseful noir-style opening chapter set in a rain-soaked 1954 port city where a freelance radio repair technician intercepts a recurring numbers broadcast coming from an abandoned grain elevator across the harbor. Establish atmosphere, sharp sensory imagery, and an intriguing hook."
+    },
+    {
+      "id": "train_creative_06",
+      "domain": "creative_narrative",
+      "prompt": "Write a lyrical descriptive essay following a single autumn day in an alpine botanical observatory from pre-dawn frost to midnight starlight, weaving together botanical observation, weather instrumentation, and the quiet solitude of seasonal transition."
+    }
+  ],
+  "val": [
+    {
+      "id": "val_bio_01",
+      "domain": "biomedical_genetics",
+      "prompt": "Explain the molecular mechanism of prime editing (PE2, PE3, and PEmax) compared to base editing and canonical CRISPR-Cas9 HDR. Detail the structure of the pegRNA (spacer, PBS, RTT), reverse transcriptase nicking, flap equilibration, and how mismatch repair inhibition (MLH1dn) improves editing efficiency while altering indel profiles."
+    },
+    {
+      "id": "val_bio_02",
+      "domain": "biomedical_genetics",
+      "prompt": "Walk through the complete adaptive immune response to an mRNA-LNP vaccine from intramuscular injection to durable germinal center affinity maturation. Cover TLR7/8 innate sensing, N1-methylpseudouridine modification, dendritic cell MHC-I/MHC-II cross-presentation, Tfh-B cell cognate interaction, somatic hypermutation, and memory B cell vs long-lived plasma cell fate decisions."
+    },
+    {
+      "id": "val_bio_03",
+      "domain": "biomedical_genetics",
+      "prompt": "Analyze the design and statistical methodology of an oncology Phase III randomized controlled trial with a composite progression-free survival (PFS) primary endpoint and overall survival (OS) key secondary endpoint under non-proportional hazards (delayed immunotherapy separation). Explain group-sequential alpha spending (O'Brien-Fleming), restricted mean survival time (RMST), and informative censoring bias."
+    },
+    {
+      "id": "val_bio_04",
+      "domain": "biomedical_genetics",
+      "prompt": "Explain the pharmacokinetics and pharmacodynamics of monoclonal antibody therapeutics vs small-molecule kinase inhibitors. Derive a two-compartment target-mediated drug disposition (TMDD) model, explain FcRn-mediated endosomal recycling, and analyze how anti-drug antibodies alter clearance and therapeutic window."
+    },
+    {
+      "id": "val_econ_01",
+      "domain": "economics_game_theory",
+      "prompt": "Prove Myerson's Revenue Equivalence Theorem for symmetric independent private-value auctions with risk-neutral bidders, and then derive the optimal reserve price for a monopolist seller facing Uniform[0, 1] valuations. Explain how risk aversion, affiliated values (Milgrom-Weber linkage principle), and budget constraints break revenue equivalence."
+    },
+    {
+      "id": "val_econ_02",
+      "domain": "economics_game_theory",
+      "prompt": "Analyze the Vickrey-Clarke-Groves (VCG) mechanism for multi-item combinatorial auctions. Prove dominant-strategy incentive compatibility, then demonstrate with a concrete numerical 3-bidder, 2-item example how VCG can suffer from zero revenue, bidder collusion, and non-monotonicity in total bids."
+    },
+    {
+      "id": "val_econ_03",
+      "domain": "economics_game_theory",
+      "prompt": "Derive the core equations of the New Keynesian three-equation DSGE model (dynamic IS curve, New Keynesian Phillips Curve under Calvo sticky pricing, and Taylor rule). Analyze the Taylor principle for determinacy, the zero lower bound liquidity trap, and the forward-guidance puzzle."
+    },
+    {
+      "id": "val_econ_04",
+      "domain": "economics_game_theory",
+      "prompt": "Formulate a multi-echelon stochastic inventory optimization problem for a global semiconductor supply chain facing correlated lead-time disruptions, capacity reservation contracts, and bullwhip amplification. Compare base-stock policies with dual-sourcing tailored base-surge heuristics."
+    },
+    {
+      "id": "val_hist_01",
+      "domain": "history_law_philosophy",
+      "prompt": "Compare the institutional mechanisms behind the rise of sovereign public debt in 17th-century Dutch Republic and post-1688 Great Britain against Habsburg Spain's repeated sovereign defaults. Analyze parliamentary fiscal credibility, secondary bond liquidity, and the interaction between war finance and commercial banking."
+    },
+    {
+      "id": "val_hist_02",
+      "domain": "history_law_philosophy",
+      "prompt": "Contrast textualism, original public meaning originalism, and living constitutionalism in comparative constitutional jurisprudence. Apply all three interpretive frameworks to a hypothetical statutory and constitutional dispute over automated administrative agency adjudication and the non-delegation doctrine."
+    },
+    {
+      "id": "val_hist_03",
+      "domain": "history_law_philosophy",
+      "prompt": "Examine the Gettier problem and three major post-Gettier responses in analytic epistemology: reliabilism (Goldman), safety and sensitivity conditions (Nozick and Sosa), and knowledge-first epistemology (Williamson). Construct concrete counterexamples illustrating where each account succeeds and where it faces pressure."
+    },
+    {
+      "id": "val_hist_04",
+      "domain": "history_law_philosophy",
+      "prompt": "Analyze the legal and philosophical foundations of international maritime law under UNCLOS, focusing on innocent passage through international straits, exclusive economic zones, continental shelf delimitation, and the legal status of autonomous uncrewed surface vessels under historic COLREGs duties."
+    },
+    {
+      "id": "val_ling_01",
+      "domain": "multilingual_translation_linguistics",
+      "prompt": "Compare morphosyntactic alignment across nominative-accusative (Latin), ergative-absolutive (Basque), split-ergative (Hindi-Urdu), and Austronesian symmetrical voice (Tagalog) languages. Provide glossed example sentences (using Leipzig glossing conventions) illustrating how case marking, verb agreement, and syntactic pivot interact."
+    },
+    {
+      "id": "val_ling_02",
+      "domain": "multilingual_translation_linguistics",
+      "prompt": "Explain Optimality Theory (OT) in phonology and construct an explicit ranked-constraint tableau accounting for word-final obstruent devoicing, intervocalic voicing assimilation, and vowel epenthesis in cluster repair. Discuss opacity phenomena (counterbleeding and counterfeeding) that challenge classical parallel OT."
+    },
+    {
+      "id": "val_ling_03",
+      "domain": "multilingual_translation_linguistics",
+      "prompt": "Analyze the linguistic and pragmatic challenges of translating classical Japanese haibun and classical Chinese parallel prose (pianwen) into English. Walk through concrete examples showing tradeoffs between syntactic parallelism, topic-prominent ellipsis, seasonal kigo resonance, and lexical polysemy."
+    },
+    {
+      "id": "val_ling_04",
+      "domain": "multilingual_translation_linguistics",
+      "prompt": "Explain Mildly Context-Sensitive Grammar formalisms (Tree-Adjoining Grammars and Combinatory Categorial Grammar) and prove why Swiss German cross-serial dependencies cannot be generated by any context-free grammar using the pumping lemma. Show how TAG adjoining derives cross-serial verb clusters cleanly."
+    }
+  ]
+}

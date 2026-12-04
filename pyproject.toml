@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyperflare-slot0-kit"
+version = "0.1.0"
+description = "Stage-2 ShadowRecurDepthAttn Slot-0 (s_ctx) trainer, real decode trace collector, and exact 4-metric evaluator for tiered MoE expert prefetching"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Joshua Cartu", email = "jcartu@users.noreply.github.com" },
+]
+dependencies = [
+    "torch>=2.3",
+    "safetensors>=0.4",
+    "numpy>=1.26",
+    "huggingface-hub>=0.23",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+test = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools]
+py-modules = [
+    "shadow_v2_model",
+    "metrics_eval",
+    "train_slot0_v2",
+    "collect_traces",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
