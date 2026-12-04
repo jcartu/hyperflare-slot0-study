@@ -791,7 +791,9 @@ def main(argv: Sequence[str] | None = None) -> dict[str, Any]:
     args = build_arg_parser().parse_args(argv)
     ckpt_path = Path(args.checkpoint)
     dev = torch.device(args.device)
-    model = ShadowRecurDepthAttnV2.from_v1_safetensors(ckpt_path).to(dev).eval()
+    model = ShadowRecurDepthAttnV2.from_v1_safetensors(
+        ckpt_path, enable_ctx=False, enable_embed_ctx=False
+    ).to(dev).eval()
 
     router_w, router_b = load_router_weights(args.router_weights, model.cfg.num_layers)
     val_data = load_rollout_shards(args.val_shards, score_mode=model.cfg.score_mode)
